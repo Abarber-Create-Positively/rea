@@ -1,0 +1,14 @@
+{
+  "name": "plover",
+  "private": true,
+  "version": "0.1.0",
+  "description": "A local, keyboard-first inbox for LinkedIn messages.",
+  "type": "module",
+  "license": "UNLICENSED",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "test:e2e": "node test/e2e.mjs",
+    "test:extension": "node test/extension-smoke.mjs",
+    "demo": "node test/serve.mjs"
+  }
+}

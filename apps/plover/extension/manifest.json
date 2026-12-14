@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Plover",
+  "description": "A local, keyboard-first inbox for your LinkedIn messages. Nothing leaves this computer except what you send to LinkedIn or your own CRM.",
+  "version": "0.1.0",
+  "minimum_chrome_version": "121",
+  "action": { "default_title": "Open Plover" },
+  "background": { "service_worker": "background.js", "type": "module" },
+  "permissions": ["cookies", "declarativeNetRequestWithHostAccess", "alarms", "notifications"],
+  "host_permissions": ["https://www.linkedin.com/*"],
+  "optional_host_permissions": ["https://*/*"],
+  "externally_connectable": { "matches": ["http://localhost/*", "http://127.0.0.1/*"] }
+}
