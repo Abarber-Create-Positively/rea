@@ -10,35 +10,66 @@
     <div id="welcome" class="welcome" hidden>
       <div class="welcome-card">
         <h1>Plover</h1>
-        <p class="lede">A keyboard-first inbox for your LinkedIn messages. Everything stays on this computer.</p>
-        <button id="start-demo" class="primary">Try it with practice data</button>
-        <p class="fine">Twelve invented conversations. Nothing touches LinkedIn.</p>
-        <button id="start-live" class="secondary">Connect to my LinkedIn</button>
+        <p class="lede">
+          A keyboard-first inbox for your LinkedIn messages. Everything stays on
+          this computer.
+        </p>
+        <button id="start-demo" class="primary">
+          Try it with practice data
+        </button>
+        <p class="fine">
+          Twelve invented conversations. Nothing touches LinkedIn.
+        </p>
+        <button id="start-live" class="secondary">
+          Connect to my LinkedIn
+        </button>
         <p class="fine" id="live-note">
-          Uses the LinkedIn session already signed in to this browser. LinkedIn's terms do not allow third-party inboxes, and accounts that use them can be restricted. Read the README before you connect.
+          Uses the LinkedIn session already signed in to this browser.
+          LinkedIn's terms do not allow third-party inboxes, and accounts that
+          use them can be restricted. Read the README before you connect.
         </p>
       </div>
     </div>
 
     <div id="app" hidden>
       <header class="top">
-        <div class="brand">Plover <span id="mode-badge" class="badge"></span></div>
+        <div class="brand">
+          Plover <span id="mode-badge" class="badge"></span>
+        </div>
         <nav id="tabs" role="tablist" aria-label="Inboxes"></nav>
         <div class="top-right">
-          <input id="search" type="search" placeholder="Search" aria-label="Search conversations" autocomplete="off" />
+          <input
+            id="search"
+            type="search"
+            placeholder="Search"
+            aria-label="Search conversations"
+            autocomplete="off"
+          />
           <span id="sync-status" class="sync"></span>
-          <button id="open-palette" class="ghost" title="All commands">Commands</button>
+          <button id="open-palette" class="ghost" title="All commands">
+            Commands
+          </button>
           <button id="open-settings" class="ghost">Settings</button>
         </div>
       </header>
       <main>
-        <section id="list" role="listbox" aria-label="Conversations" tabindex="-1"></section>
+        <section
+          id="list"
+          role="listbox"
+          aria-label="Conversations"
+          tabindex="-1"
+        ></section>
         <section id="thread" aria-label="Conversation">
           <header id="thread-head"></header>
           <div id="messages" tabindex="-1"></div>
           <div id="composer">
             <div id="recording" hidden></div>
-            <textarea id="reply" rows="2" placeholder="Press Enter to reply" aria-label="Reply"></textarea>
+            <textarea
+              id="reply"
+              rows="2"
+              placeholder="Press Enter to reply"
+              aria-label="Reply"
+            ></textarea>
             <div class="composer-row">
               <span class="hint" id="composer-hint"></span>
               <button id="voice" class="ghost">Voice note</button>
@@ -51,7 +82,9 @@
       <footer id="hints"></footer>
     </div>
 
-    <div id="overlay" hidden><div id="dialog" role="dialog" aria-modal="true"></div></div>
+    <div id="overlay" hidden>
+      <div id="dialog" role="dialog" aria-modal="true"></div>
+    </div>
     <div id="toast" role="status" aria-live="polite" hidden></div>
     <script type="module" src="app/main.js"></script>
   </body>

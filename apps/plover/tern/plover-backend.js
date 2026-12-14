@@ -14,32 +14,49 @@
 // exact address must be listed under "Tern connection" in Plover's Settings.
 
 export class PloverUnavailable extends Error {
-  constructor(message, code = 'unavailable') {
+  constructor(message, code = "unavailable") {
     super(message);
-    this.name = 'PloverUnavailable';
+    this.name = "PloverUnavailable";
     this.code = code;
   }
 }
 
-export function createPloverBackend({ extensionId, runtime = globalThis.chrome?.runtime }) {
+export function createPloverBackend({
+  extensionId,
+  runtime = globalThis.chrome?.runtime,
+}) {
   function call(request) {
     if (!runtime?.sendMessage) {
-      return Promise.reject(new PloverUnavailable('This page cannot reach browser extensions. Open Tern in Chrome on http://localhost.'));
+      return Promise.reject(
+        new PloverUnavailable(
+          "This page cannot reach browser extensions. Open Tern in Chrome on http://localhost.",
+        ),
+      );
     }
     return new Promise((resolve, reject) => {
       runtime.sendMessage(extensionId, request, (reply) => {
         if (runtime.lastError || !reply) {
-          return reject(new PloverUnavailable(`Plover did not answer (${runtime.lastError?.message ?? 'no reply'}). Is the extension installed and enabled?`));
+          return reject(
+            new PloverUnavailable(
+              `Plover did not answer (${runtime.lastError?.message ?? "no reply"}). Is the extension installed and enabled?`,
+            ),
+          );
         }
-        if (!reply.ok) return reject(new PloverUnavailable(reply.error?.message ?? 'Plover refused the request', reply.error?.code));
+        if (!reply.ok)
+          return reject(
+            new PloverUnavailable(
+              reply.error?.message ?? "Plover refused the request",
+              reply.error?.code,
+            ),
+          );
         resolve(reply.value);
       });
     });
   }
   return {
-    account: () => call({ method: 'account' }),
-    sync: (cursor) => call({ method: 'sync', cursor }),
-    message: (id) => call({ method: 'message', id }),
-    applyOps: (ops) => call({ method: 'applyOps', ops }),
+    account: () => call({ method: "account" }),
+    sync: (cursor) => call({ method: "sync", cursor }),
+    message: (id) => call({ method: "message", id }),
+    applyOps: (ops) => call({ method: "applyOps", ops }),
   };
 }

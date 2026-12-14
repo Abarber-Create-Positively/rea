@@ -6,8 +6,15 @@
   "minimum_chrome_version": "121",
   "action": { "default_title": "Open Plover" },
   "background": { "service_worker": "background.js", "type": "module" },
-  "permissions": ["cookies", "declarativeNetRequestWithHostAccess", "alarms", "notifications"],
+  "permissions": [
+    "cookies",
+    "declarativeNetRequestWithHostAccess",
+    "alarms",
+    "notifications"
+  ],
   "host_permissions": ["https://www.linkedin.com/*"],
   "optional_host_permissions": ["https://*/*"],
-  "externally_connectable": { "matches": ["http://localhost/*", "http://127.0.0.1/*"] }
+  "externally_connectable": {
+    "matches": ["http://localhost/*", "http://127.0.0.1/*"]
+  }
 }

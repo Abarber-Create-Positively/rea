@@ -10,10 +10,18 @@
 // Two interchangeable implementations: IndexedDB in the browser, and a plain
 // in-memory one for tests.
 
-const TABLES = { conversations: 'id', people: 'key', messages: 'id', local: 'id', kv: 'k' };
+const TABLES = {
+  conversations: "id",
+  people: "key",
+  messages: "id",
+  local: "id",
+  kv: "k",
+};
 
 export function createMemoryStore() {
-  const tables = Object.fromEntries(Object.keys(TABLES).map((t) => [t, new Map()]));
+  const tables = Object.fromEntries(
+    Object.keys(TABLES).map((t) => [t, new Map()]),
+  );
   const copy = (v) => (v === undefined ? undefined : structuredClone(v));
   return {
     async all(table) {
@@ -23,13 +31,16 @@ export function createMemoryStore() {
       return copy(tables[table].get(key));
     },
     async put(table, values) {
-      for (const v of [values].flat()) tables[table].set(v[TABLES[table]], copy(v));
+      for (const v of [values].flat())
+        tables[table].set(v[TABLES[table]], copy(v));
     },
     async del(table, key) {
       tables[table].delete(key);
     },
     async messagesFor(conversationId) {
-      return [...tables.messages.values()].filter((m) => m.conversationId === conversationId).map(copy);
+      return [...tables.messages.values()]
+        .filter((m) => m.conversationId === conversationId)
+        .map(copy);
     },
     async clear() {
       for (const t of Object.values(tables)) t.clear();
@@ -43,13 +54,14 @@ const done = (request) =>
     request.onerror = () => reject(request.error);
   });
 
-export async function openIndexedDbStore(name = 'plover') {
+export async function openIndexedDbStore(name = "plover") {
   const open = indexedDB.open(name, 1);
   open.onupgradeneeded = () => {
     const db = open.result;
     for (const [table, keyPath] of Object.entries(TABLES)) {
       const os = db.createObjectStore(table, { keyPath });
-      if (table === 'messages') os.createIndex('conversationId', 'conversationId');
+      if (table === "messages")
+        os.createIndex("conversationId", "conversationId");
     }
   };
   const db = await done(open);
@@ -59,7 +71,8 @@ export async function openIndexedDbStore(name = 'plover') {
       let result;
       t.oncomplete = () => resolve(result);
       t.onerror = () => reject(t.error);
-      t.onabort = () => reject(t.error ?? new Error('Storage transaction aborted'));
+      t.onabort = () =>
+        reject(t.error ?? new Error("Storage transaction aborted"));
       result = work(t);
     });
   return {
@@ -72,17 +85,27 @@ export async function openIndexedDbStore(name = 'plover') {
     async put(table, values) {
       const list = [values].flat();
       if (list.length === 0) return;
-      await tx(table, 'readwrite', (t) => list.forEach((v) => t.objectStore(table).put(v)));
+      await tx(table, "readwrite", (t) =>
+        list.forEach((v) => t.objectStore(table).put(v)),
+      );
     },
     async del(table, key) {
-      await tx(table, 'readwrite', (t) => t.objectStore(table).delete(key));
+      await tx(table, "readwrite", (t) => t.objectStore(table).delete(key));
     },
     async messagesFor(conversationId) {
-      return done(db.transaction('messages').objectStore('messages').index('conversationId').getAll(conversationId));
+      return done(
+        db
+          .transaction("messages")
+          .objectStore("messages")
+          .index("conversationId")
+          .getAll(conversationId),
+      );
     },
     async clear() {
       const names = Object.keys(TABLES);
-      await tx(names, 'readwrite', (t) => names.forEach((n) => t.objectStore(n).clear()));
+      await tx(names, "readwrite", (t) =>
+        names.forEach((n) => t.objectStore(n).clear()),
+      );
     },
   };
 }
